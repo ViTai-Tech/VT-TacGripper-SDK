@@ -2,7 +2,7 @@
 
 **VT-TacGripper SDK** 是 VT 视触觉夹爪的 Python 控制 SDK。它通过 USB2CANFD 适配器连接夹爪电机，完成从设备发现、通信配置、夹爪标定到位置/力控运动的全过程。
 
-> **适用版本**：1.2.0
+> **适用版本**：1.2.1
 > **运行平台**：Linux x86_64（Ubuntu 22.04 实测）
 > **Python**：3.10 / 3.12
 
@@ -59,7 +59,7 @@ USB2CANFD 适配器
 | 分发格式 | Linux x86_64 wheel（cp310 / cp312） |
 
 > ⚠️ **平台限制**
-> 当前 1.2.0 wheel 仅支持 Linux x86_64。Windows、macOS、ARM64 暂不提供预编译 wheel。
+> 当前 1.2.1 wheel 仅支持 Linux x86_64。Windows、macOS、ARM64 暂不提供预编译 wheel。
 
 ---
 

@@ -24,8 +24,8 @@
 
 从 [Releases](https://github.com/ViTai-Tech/VT-TacGripper-SDK/releases) 下载与 Python 版本匹配的 wheel：
 
-- Python 3.10：`vt_tacgripper_sdk-1.2.0-cp310-cp310-linux_x86_64.whl`
-- Python 3.12：`vt_tacgripper_sdk-1.2.0-cp312-cp312-linux_x86_64.whl`
+- Python 3.10：`vt_tacgripper_sdk-1.2.1-cp310-cp310-linux_x86_64.whl`
+- Python 3.12：`vt_tacgripper_sdk-1.2.1-cp312-cp312-linux_x86_64.whl`
 
 ```bash
 # 创建并激活虚拟环境
@@ -33,7 +33,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 
 # 安装 wheel（按实际 Python 版本选择）
-pip install ./vt_tacgripper_sdk-1.2.0-cp310-cp310-linux_x86_64.whl
+pip install ./vt_tacgripper_sdk-1.2.1-cp310-cp310-linux_x86_64.whl
 ```
 
 验证安装：
@@ -45,11 +45,11 @@ python -c "import VT_TacGripper; print(VT_TacGripper.__version__)"
 预期输出：
 
 ```text
-1.2.0
+1.2.1
 ```
 
 > 💡 **说明**
-> wheel 已自带运行库，不需要额外安装 Python 依赖。Python 3.11 或其他平台没有对应的 1.2.0 wheel。
+> wheel 已自带运行库，不需要额外安装 Python 依赖。Python 3.11 或其他平台没有对应的 1.2.1 wheel。
 
 ---
 
