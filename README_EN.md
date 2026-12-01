@@ -7,7 +7,7 @@ Python SDK for VT-TacGripper. The wheel bundles the vendor runtime
 you enumerate adapters, configure motors, calibrate grippers, and access
 registers.
 
-📖 **User manual (Chinese)**: [Introduction](docs/01-introduction.md) · [Usage](docs/02-usage.md) · [API](docs/03-api.md) · [Errors](docs/04-errors.md)
+📖 **User manual**: [Online docs](https://docs.vitai.site/en/docs/VT-TacGripper-sdk-usage) · [Local docs (Chinese)](docs/README.md)
 
 ## Requirements
 

@@ -6,7 +6,7 @@ VT-TacGripper（VT 视触觉夹爪）的 Python SDK。自带厂商运行库（�
 `libusb`/`libstdc++`），**零 pip 依赖**，wheel 安装后即可枚举适配器、配置电机、
 标定夹爪并读写寄存器。
 
-📖 **使用手册**：[SDK 介绍](docs/01-introduction.md) · [使用指南](docs/02-usage.md) · [API 文档](docs/03-api.md) · [错误码](docs/04-errors.md)
+📖 **使用手册**：[在线文档](https://docs.vitai.site/docs/VT-TacGripper-sdk-usage) · [SDK 介绍](docs/01-introduction.md) · [使用指南](docs/02-usage.md) · [API 文档](docs/03-api.md) · [错误码](docs/04-errors.md)
 
 ## 支持环境
 
