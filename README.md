@@ -2,9 +2,10 @@
 
 [English](README_EN.md) | 简体中文
 
-VT-TacGripper（VT 视触觉夹爪）的 Python SDK。自带厂商运行库（含
-`libusb`/`libstdc++`），**零 pip 依赖**，wheel 安装后即可枚举适配器、配置电机、
-标定夹爪并读写寄存器。
+VT-TacGripper（VT 视触觉夹爪）的 Python SDK。自带旧版与新版两套厂商运行库
+（含 `libusb`/`libstdc++`），**零 pip 依赖**，wheel 安装后即可枚举适配器、配置电机、
+标定夹爪并读写寄存器。旧版 `USB2CANFD` 与新版 `USB2CANFD-S` 会根据 USB 描述符
+自动选择底层后端。
 
 📖 **使用手册**：[在线文档](https://docs.vitai.site/docs/VT-TacGripper-sdk-usage) · [SDK 介绍](docs/01-introduction.md) · [使用指南](docs/02-usage.md) · [API 文档](docs/03-api.md) · [错误码](docs/04-errors.md)
 
@@ -14,20 +15,20 @@ VT-TacGripper（VT 视触觉夹爪）的 Python SDK。自带厂商运行库（�
 |---|---|
 | Python | 3.10 / 3.12 |
 | 系统 | Linux x86_64（Ubuntu 22.04 实测） |
-| 适配器 | USB2CANFD |
+| 适配器 | USB2CANFD（旧）/ USB2CANFD-S（新） |
 | 夹爪 | VT-TacGripper-85-S / VT-TacGripper-85-L / VT-TacGripper-Slim |
 
 ## 安装
 
 从 [Releases](https://github.com/ViTai-Tech/VT-TacGripper-SDK/releases) 下载与 Python 版本匹配的 wheel：
 
-- Python 3.10：`vt_tacgripper_sdk-1.2.1-cp310-cp310-linux_x86_64.whl`
-- Python 3.12：`vt_tacgripper_sdk-1.2.1-cp312-cp312-linux_x86_64.whl`
+- Python 3.10：`vt_tacgripper_sdk-1.3.0-cp310-cp310-linux_x86_64.whl`
+- Python 3.12：`vt_tacgripper_sdk-1.3.0-cp312-cp312-linux_x86_64.whl`
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install ./vt_tacgripper_sdk-1.2.1-cp310-cp310-linux_x86_64.whl
+pip install ./vt_tacgripper_sdk-1.3.0-cp310-cp310-linux_x86_64.whl
 ```
 
 ## 快速开始
@@ -104,10 +105,13 @@ sudo -E python -m VT_TacGripper.tools.install_udev --install
 
 ## 已知限制
 
-- 厂商 v1.1.0 运行库的 `dmcan_device_close` 在电机使用后可能崩溃；SDK 关闭适配器
-  时只停通道/解绑回调，不调用该接口。因此**同一进程内 `close()` 后不能再次打开
-  同一适配器**，需要重启进程；电机使能与运动不受影响。
-- 本页 wheel 为 Linux x86_64；其他平台需单独构建。
+- 旧版 `USB2CANFD` 仍使用 `libdm_device.so` v1.1.0。该库的 `dmcan_device_close`
+  在电机使用后可能崩溃；旧后端关闭适配器时只停通道/解绑回调，不调用该接口。
+  因此旧版适配器**同一进程内 `close()` 后不能再次打开同一适配器**，需要重启进程。
+- 新版 `USB2CANFD-S` 使用 `libdmcan.so` v2.1.0，关闭与重开已按新库验证；新版模块
+  要求固件 `V2.0.0` 及以上。新版后端会在通道使能后自动接通模块支持的软件 120Ω
+  终端电阻；若总线外部已可靠接有终端电阻，可设 `VITAI_SDK_CAN_TERMINATION=0` 关闭。
+- 本页 wheel 为 Linux x86_64，同一 wheel 内含两套底层库；其他平台需单独构建。
 
 ## 反馈
 

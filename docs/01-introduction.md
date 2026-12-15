@@ -1,8 +1,8 @@
 # 🦾 SDK 介绍
 
-**VT-TacGripper SDK** 是 VT 视触觉夹爪的 Python 控制 SDK。它通过 USB2CANFD 适配器连接夹爪电机，完成从设备发现、通信配置、夹爪标定到位置/力控运动的全过程。
+**VT-TacGripper SDK** 是 VT 视触觉夹爪的 Python 控制 SDK。它通过 USB2CANFD / USB2CANFD-S 适配器连接夹爪电机，完成从设备发现、通信配置、夹爪标定到位置/力控运动的全过程。
 
-> **适用版本**：1.2.1
+> **适用版本**：1.3.0
 > **运行平台**：Linux x86_64（Ubuntu 22.04 实测）
 > **Python**：3.10 / 3.12
 
@@ -32,7 +32,7 @@
 VT-TacGripper SDK（Python）
         │
         ▼
-USB2CANFD 适配器
+USB2CANFD / USB2CANFD-S 适配器
         │  CAN / FDCAN
         ▼
 夹爪电机 + 夹爪机构
@@ -42,7 +42,7 @@ USB2CANFD 适配器
 | --- | --- |
 | **应用层** | 调用 `VTacGripper` 的 `open()`、`close()`、`move()`、`jog()` 等方法 |
 | **SDK 层** | 配置管理、行程映射、标定、运动指令、反馈解析、故障检测 |
-| **适配器层** | USB2CANFD 设备枚举与 CAN/FDCAN 收发 |
+| **适配器层** | USB2CANFD / USB2CANFD-S 设备枚举与 CAN/FDCAN 收发 |
 | **执行层** | 电机驱动夹爪开合，反馈位置、速度、力矩和状态码 |
 
 ---
@@ -53,13 +53,13 @@ USB2CANFD 适配器
 | --- | --- |
 | Python | 3.10、3.12 |
 | 操作系统 | Linux x86_64；Ubuntu 22.04 实测 |
-| 适配器 | USB2CANFD |
+| 适配器 | USB2CANFD（旧）/ USB2CANFD-S（新） |
 | 夹爪 | VT-TacGripper-85-S、VT-TacGripper-85-L、VT-TacGripper-Slim |
 | 运行依赖 | 无额外 pip 运行依赖；运行库随 wheel 提供 |
 | 分发格式 | Linux x86_64 wheel（cp310 / cp312） |
 
 > ⚠️ **平台限制**
-> 当前 1.2.1 wheel 仅支持 Linux x86_64。Windows、macOS、ARM64 暂不提供预编译 wheel。
+> 当前 1.3.0 wheel 仅支持 Linux x86_64。Windows、macOS、ARM64 暂不提供预编译 wheel。
 
 ---
 
@@ -104,7 +104,8 @@ USB2CANFD 适配器
 ## ⚠️ 已知限制
 
 - **仅 Linux x86_64**：当前 wheel 不支持 Windows、macOS 或 ARM64。
-- **关闭后不能在同一进程重新打开同一适配器**：厂商运行库的关闭路径存在已知崩溃风险，SDK 关闭时只停止通道并解绑回调。需要重新打开时请重启进程。
+- **旧版适配器关闭后不能在同一进程重新打开**：仅旧版 `USB2CANFD`（v1.1.0 运行库）的关闭路径存在已知崩溃风险，SDK 关闭时只停止通道并解绑回调；需要重新打开时请重启进程。新版 `USB2CANFD-S` 后端正常关闭并支持重开。
+- **新版模块软件终端电阻**：`USB2CANFD-S` 后端会在通道使能后自动接通模块支持的软件 120Ω 终端电阻；若总线外部已可靠接有终端电阻，可设 `VITAI_SDK_CAN_TERMINATION=0` 关闭。
 - **同一适配器不能同时被两个进程占用**：不要同时运行 `teach`、`demo` 和其他控制程序。
 - **构造默认不使能**：`VTacGripper` 构造只完成初始化；需要运动时调用 `enable()`。`release()` 不改变使能状态，需要失能时显式调用 `disable()`。
 - **teach 退出默认保持使能**：`teach` 退出时不会自动失能；需要退出失能请加 `--disable-on-exit`，或在交互中输入 `d`。

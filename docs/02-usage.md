@@ -12,7 +12,7 @@
 | 检查项 | 要求 |
 | --- | --- |
 | Python | 3.10 或 3.12，与 wheel 的 cp310/cp312 匹配 |
-| 适配器 | USB2CANFD 已连接，USB 线无松动 |
+| 适配器 | USB2CANFD 或 USB2CANFD-S 已连接，USB 线无松动 |
 | 电机 | 已供电；新电机需完成通信配置 |
 | 夹爪 | 已安装好夹头，行程内无遮挡 |
 | 环境 | 标定时夹爪空载，机构牢固 |
@@ -24,8 +24,8 @@
 
 从 [Releases](https://github.com/ViTai-Tech/VT-TacGripper-SDK/releases) 下载与 Python 版本匹配的 wheel：
 
-- Python 3.10：`vt_tacgripper_sdk-1.2.1-cp310-cp310-linux_x86_64.whl`
-- Python 3.12：`vt_tacgripper_sdk-1.2.1-cp312-cp312-linux_x86_64.whl`
+- Python 3.10：`vt_tacgripper_sdk-1.3.0-cp310-cp310-linux_x86_64.whl`
+- Python 3.12：`vt_tacgripper_sdk-1.3.0-cp312-cp312-linux_x86_64.whl`
 
 ```bash
 # 创建并激活虚拟环境
@@ -33,7 +33,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 
 # 安装 wheel（按实际 Python 版本选择）
-pip install ./vt_tacgripper_sdk-1.2.1-cp310-cp310-linux_x86_64.whl
+pip install ./vt_tacgripper_sdk-1.3.0-cp310-cp310-linux_x86_64.whl
 ```
 
 验证安装：
@@ -45,17 +45,17 @@ python -c "import VT_TacGripper; print(VT_TacGripper.__version__)"
 预期输出：
 
 ```text
-1.2.1
+1.3.0
 ```
 
 > 💡 **说明**
-> wheel 已自带运行库，不需要额外安装 Python 依赖。Python 3.11 或其他平台没有对应的 1.2.1 wheel。
+> wheel 已自带运行库，不需要额外安装 Python 依赖。Python 3.11 或其他平台没有对应的 1.3.0 wheel。
 
 ---
 
 ## 🔐 设备权限（udev）
 
-Linux 下普通用户需要 udev 规则才能访问 USB2CANFD 适配器。
+Linux 下普通用户需要 udev 规则才能访问 USB2CANFD / USB2CANFD-S 适配器。
 
 ```bash
 # 查看当前权限规则
@@ -347,9 +347,10 @@ python -m VT_TacGripper.tools.install_udev --status
 | `尚未标定开闭限位` | 先运行 `calibrate`，或手动 `teach` 记录 `o`/`c` |
 | 标定未达到力阈值 | 检查机构是否卡住；必要时提高 `--force`；先用 `--dry-run` 观察 |
 | `POS_VEL` 下 `force` 无效 | POS_VEL 协议没有力参数；需要力上限时使用 POS_FORCE |
-| 同一进程关闭后无法重新打开 | 这是厂商运行库限制；重启进程 |
+| 同一进程关闭后无法重新打开 | 仅旧版 USB2CANFD 运行库存在该限制；重启进程。新版 USB2CANFD-S 支持重开 |
 | 同时运行 `teach` 和程序失败 | 同一适配器不能被两个进程同时占用；只保留一个控制进程 |
 | 程序退出后夹爪仍保持使能 | 这是显式生命周期设计；在 `teach` 中先 `d`，或代码中调用 `g.disable()`；`teach --disable-on-exit` 可退出失能 |
 | 夹爪不动作但显示已使能 | 检查 `state.faulted`、供电、限位和 `diagnose` 输出；必要时 `r` 清错 |
+| 新版模块扫描不到电机/无应答 | 检查电机供电、CANH/CANL 与 120Ω 终端；新版后端会自动接通模块软件终端电阻，若外部已有终端电阻可设 `VITAI_SDK_CAN_TERMINATION=0` |
 
 更多错误文本、电机状态码和恢复步骤见 [错误码与异常](./04-errors.md)。

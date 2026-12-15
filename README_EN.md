@@ -2,10 +2,11 @@
 
 English | [简体中文](README.md)
 
-Python SDK for VT-TacGripper. The wheel bundles the vendor runtime
-(`libusb`/`libstdc++` included); there are **no pip runtime dependencies**. It lets
-you enumerate adapters, configure motors, calibrate grippers, and access
-registers.
+Python SDK for VT-TacGripper. The wheel bundles both the legacy and new vendor
+runtimes (`libusb`/`libstdc++` included); there are **no pip runtime dependencies**.
+It lets you enumerate adapters, configure motors, calibrate grippers, and access
+registers. Legacy `USB2CANFD` and new `USB2CANFD-S` adapters are detected from
+their USB descriptors and routed to the matching backend automatically.
 
 📖 **User manual**: [Online docs](https://docs.vitai.site/en/docs/VT-TacGripper-sdk-usage) · [Local docs (Chinese)](docs/README.md)
 
@@ -15,7 +16,7 @@ registers.
 |---|---|
 | Python | 3.10 / 3.12 |
 | OS | Linux x86_64 (tested on Ubuntu 22.04) |
-| Adapter | USB2CANFD |
+| Adapter | USB2CANFD (legacy) / USB2CANFD-S (new) |
 | Gripper | VT-TacGripper-85-S / VT-TacGripper-85-L / VT-TacGripper-Slim |
 
 ## Installation
@@ -23,13 +24,13 @@ registers.
 Download the wheel matching your Python version from
 [Releases](https://github.com/ViTai-Tech/VT-TacGripper-SDK/releases):
 
-- Python 3.10: `vt_tacgripper_sdk-1.2.1-cp310-cp310-linux_x86_64.whl`
-- Python 3.12: `vt_tacgripper_sdk-1.2.1-cp312-cp312-linux_x86_64.whl`
+- Python 3.10: `vt_tacgripper_sdk-1.3.0-cp310-cp310-linux_x86_64.whl`
+- Python 3.12: `vt_tacgripper_sdk-1.3.0-cp312-cp312-linux_x86_64.whl`
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install ./vt_tacgripper_sdk-1.2.1-cp310-cp310-linux_x86_64.whl
+pip install ./vt_tacgripper_sdk-1.3.0-cp310-cp310-linux_x86_64.whl
 ```
 
 ## Quick start
@@ -109,13 +110,18 @@ sudo -E python -m VT_TacGripper.tools.install_udev --install
 
 ## Known limitations
 
-- The vendor v1.1.0 runtime may crash in `dmcan_device_close` after motors have
-  been used. The SDK therefore stops channels and unhooks callbacks without
-  calling that vendor function. As a result, **an adapter cannot be reopened in
-  the same process after `close()`**; start a new process instead. Motor
-  enable/motion are unaffected.
-- The wheels on this page target Linux x86_64. Other platforms require separate
-  builds.
+- Legacy `USB2CANFD` uses the vendor `libdm_device.so` v1.1.0 runtime. Its
+  `dmcan_device_close` may crash after motors have been used, so the legacy
+  backend stops channels and unhooks callbacks without calling it. As a result,
+  **a legacy adapter cannot be reopened in the same process after `close()`**;
+  start a new process instead.
+- New `USB2CANFD-S` uses `libdmcan.so` v2.1.0; close/reopen is verified with the
+  new library. New adapters require firmware `V2.0.0` or later. The new backend
+  automatically enables the module's supported software 120Ω CAN termination
+  after channel enable; set `VITAI_SDK_CAN_TERMINATION=0` if external termination
+  is already reliably installed.
+- The wheels on this page target Linux x86_64 and include both runtimes. Other
+  platforms require separate builds.
 
 ## Feedback
 
