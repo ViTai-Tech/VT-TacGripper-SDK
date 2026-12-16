@@ -22,13 +22,13 @@ VT-TacGripper（VT 视触觉夹爪）的 Python SDK。自带旧版与新版两�
 
 从 [Releases](https://github.com/ViTai-Tech/VT-TacGripper-SDK/releases) 下载与 Python 版本匹配的 wheel：
 
-- Python 3.10：`vt_tacgripper_sdk-1.3.0-cp310-cp310-linux_x86_64.whl`
-- Python 3.12：`vt_tacgripper_sdk-1.3.0-cp312-cp312-linux_x86_64.whl`
+- Python 3.10：`vt_tacgripper_sdk-1.3.1-cp310-cp310-linux_x86_64.whl`
+- Python 3.12：`vt_tacgripper_sdk-1.3.1-cp312-cp312-linux_x86_64.whl`
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install ./vt_tacgripper_sdk-1.3.0-cp310-cp310-linux_x86_64.whl
+pip install ./vt_tacgripper_sdk-1.3.1-cp310-cp310-linux_x86_64.whl
 ```
 
 ## 快速开始
