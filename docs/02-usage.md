@@ -24,8 +24,8 @@
 
 从 [Releases](https://github.com/ViTai-Tech/VT-TacGripper-SDK/releases) 下载与 Python 版本匹配的 wheel：
 
-- Python 3.10：`vt_tacgripper_sdk-1.3.1-cp310-cp310-linux_x86_64.whl`
-- Python 3.12：`vt_tacgripper_sdk-1.3.1-cp312-cp312-linux_x86_64.whl`
+- Python 3.10：`vt_tacgripper_sdk-1.3.2-cp310-cp310-linux_x86_64.whl`
+- Python 3.12：`vt_tacgripper_sdk-1.3.2-cp312-cp312-linux_x86_64.whl`
 
 ```bash
 # 创建并激活虚拟环境
@@ -33,7 +33,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 
 # 安装 wheel（按实际 Python 版本选择）
-pip install ./vt_tacgripper_sdk-1.3.1-cp310-cp310-linux_x86_64.whl
+pip install ./vt_tacgripper_sdk-1.3.2-cp310-cp310-linux_x86_64.whl
 ```
 
 验证安装：
@@ -45,11 +45,11 @@ python -c "import VT_TacGripper; print(VT_TacGripper.__version__)"
 预期输出：
 
 ```text
-1.3.1
+1.3.2
 ```
 
 > 💡 **说明**
-> wheel 已自带运行库，不需要额外安装 Python 依赖。Python 3.11 或其他平台没有对应的 1.3.1 wheel。
+> wheel 已自带运行库，不需要额外安装 Python 依赖。Python 3.11 或其他平台没有对应的 1.3.2 wheel。
 
 ---
 
@@ -352,5 +352,6 @@ python -m VT_TacGripper.tools.install_udev --status
 | 程序退出后夹爪仍保持使能 | 这是显式生命周期设计；在 `teach` 中先 `d`，或代码中调用 `g.disable()`；`teach --disable-on-exit` 可退出失能 |
 | 夹爪不动作但显示已使能 | 检查 `state.faulted`、供电、限位和 `diagnose` 输出；必要时 `r` 清错 |
 | 新版模块扫描不到电机/无应答 | 检查电机供电、CANH/CANL 与 120Ω 终端；新版后端会自动接通模块软件终端电阻，若外部已有终端电阻可设 `VITAI_SDK_CAN_TERMINATION=0` |
+| 标定中报 `电机线圈过温(0xC)` | 不要继续反复顶住限位；停止并等待电机冷却后清除故障再试。新版标定会识别缓慢蠕变并在持续饱和 2 s 时安全中止 |
 
 更多错误文本、电机状态码和恢复步骤见 [错误码与异常](./04-errors.md)。

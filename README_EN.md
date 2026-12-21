@@ -24,13 +24,13 @@ their USB descriptors and routed to the matching backend automatically.
 Download the wheel matching your Python version from
 [Releases](https://github.com/ViTai-Tech/VT-TacGripper-SDK/releases):
 
-- Python 3.10: `vt_tacgripper_sdk-1.3.1-cp310-cp310-linux_x86_64.whl`
-- Python 3.12: `vt_tacgripper_sdk-1.3.1-cp312-cp312-linux_x86_64.whl`
+- Python 3.10: `vt_tacgripper_sdk-1.3.2-cp310-cp310-linux_x86_64.whl`
+- Python 3.12: `vt_tacgripper_sdk-1.3.2-cp312-cp312-linux_x86_64.whl`
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install ./vt_tacgripper_sdk-1.3.1-cp310-cp310-linux_x86_64.whl
+pip install ./vt_tacgripper_sdk-1.3.2-cp310-cp310-linux_x86_64.whl
 ```
 
 ## Quick start
